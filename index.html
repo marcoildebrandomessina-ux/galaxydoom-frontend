@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GalaxyDoom</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: black;
+      color: #00ffcc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      background-color: #222;
+      color: #00ffcc;
+      border: 2px solid #00ffcc;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #00ffcc;
+      color: black;
+    }
+    #result {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>GalaxyDoom</h1>
+  <button onclick="createPlayer()">Start Game</button>
+  <div id="result"></div>
+
+  <script>
+    async function createPlayer() {
+      const res = await fetch('https://galaxydoom-backend.onrender.com/api/player', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: 'Player1' })
+      });
+
+      const data = await res.json();
+      document.getElementById('result').innerText = 'Player created with ID: ' + data.id;
+    }
+  </script>
+</body>
+</html>
